@@ -48,7 +48,7 @@ Run every command an answer names (in a hint, or as a next step) exactly as it s
 ### 1 Raw JSON input
 
 - Probe: take the command with the most input fields. Pass its whole input as one JSON object,
-  through a flag such as '--json', a file, or stdin.
+  through a flag, a file, or stdin. The name of the flag is free: '--input', '--json'.
 - Met: every command with structured input accepts one JSON object; any flags are shortcuts into the same schema.
 - n/a: every command takes at most one or two plain values, such as a single name.
 
