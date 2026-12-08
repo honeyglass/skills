@@ -1,7 +1,7 @@
 # TODO
 
 Open work on the skills of honeyglass and their package @honeyglass/skills.
-<!-- last item number: 11 -->
+<!-- last item number: 13 -->
 
 ## Next
 
@@ -18,6 +18,12 @@ Open work on the skills of honeyglass and their package @honeyglass/skills.
       after:#2
 - [ ] #8 Work out a base CLI that adx-cli brings along, which a tool built with the skill extends: it fixes the ADX principles in code, such as the strict parser, one JSON answer, refusals with a kind and exit codes 0, 1 and 2, dry runs, the schema command and answers the caller can cut to named fields (rule 16), so they hold by construction and can be checked deterministically instead of by an agent probing each tool; weigh it against the refusal library of #2 (added 2026-11-19)
       'package.json', 'adx/'
+- [ ] #12 Build the lock for parallel writes in the base CLI of #8, which the data folder's question 3 deferred: a short kernel lock per root around the check and the rename only, a SHA-256 check against the state that plan saw (CHANGED_SINCE_PLAN, kind retry), files.update(file, limit, old => next) computed again under the lock, and several files all or nothing with a journal; settle the 7 open questions of concurrency.md, and change design.md where a failed rename "names what is already written" into a rollback; then let a fresh Fable subagent (high) review the result, given concurrency.md and the prototype only, not our conclusions; measured so far on macOS: 20 processes at once lost 0 of 2,000 lines (1,702 without the guard); Windows, Linux and network drives are untested (added 2026-11-20)
+      after:#8
+      Plan: 'https://github.com/honeyglass/adx/blob/main/design/concurrency.md'
+      'adx/cli/references/design.md', 'https://github.com/honeyglass/adx/tree/main/design/adx-write'
+- [ ] #13 Bring `adx/cli/references/rules.md` onto the renamed adx, in its own pull request: rule 1 says `--input` for `--json`, rule 15 says the action of a refusal for its kind ("lists its actions", "names its action"), the hints follow adx's new hints, and the status `failed` follows; adx README.md :157, :159 and :161 follow this text (adx TODO #43) (theme 7.3 of the rename, 2026-12-07) (added 2026-12-08)
+      'adx/cli/references/rules.md'
 - [x] #11 Add rule 16 "Context discipline" to adx-cli: a command answers only what its caller needs, since every character of an answer fills the agent's context; a large answer, such as a list or a whole document, comes first as a short outline, and the caller names the fields or the one item it wants in full; the probe checks that a large answer can be cut to the named fields and keeps each of them whole; name it in rules.md with its probe, in design.md beside the answer shape, in the README's table of rules and wherever the skill counts 15 rules; the base CLI builds it in as part of #8 (added 2026-11-20, from the older skill adx-cli-design, done 2026-11-20)
       'adx/cli/SKILL.md', 'adx/cli/README.md', 'adx/cli/references/rules.md', 'adx/cli/references/design.md'
 
