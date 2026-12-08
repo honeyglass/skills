@@ -24,13 +24,5 @@ Open work on the skills of honeyglass and their package @honeyglass/skills.
       'adx/cli/references/design.md', 'https://github.com/honeyglass/adx/tree/main/design/adx-write'
 - [ ] #13 Bring `adx/cli/references/rules.md` onto the renamed adx, in its own pull request: rule 1 says `--input` for `--json`, rule 15 says the action of a refusal for its kind ("lists its actions", "names its action"), the hints follow adx's new hints, and the status `failed` follows; adx README.md :157, :159 and :161 follow this text (adx TODO #43) (theme 7.3 of the rename, 2026-12-07) (added 2026-12-08)
       'adx/cli/references/rules.md'
-- [x] #11 Add rule 16 "Context discipline" to adx-cli: a command answers only what its caller needs, since every character of an answer fills the agent's context; a large answer, such as a list or a whole document, comes first as a short outline, and the caller names the fields or the one item it wants in full; the probe checks that a large answer can be cut to the named fields and keeps each of them whole; name it in rules.md with its probe, in design.md beside the answer shape, in the README's table of rules and wherever the skill counts 15 rules; the base CLI builds it in as part of #8 (added 2026-11-20, from the older skill adx-cli-design, done 2026-11-20)
-      'adx/cli/SKILL.md', 'adx/cli/README.md', 'adx/cli/references/rules.md', 'adx/cli/references/design.md'
 
 ## Docs
-
-- [x] #9 Build a skill that writes a README in the style of oriko's: a centred header with the tagline, links and badges, a light and a dark icon before each section heading, and the sections What is it, Quickstart, Principles, Docs, Roadmap, Development and License; a repository that holds several skills or packages gets a short overview that names each one in a line and links to its own README (added 2026-11-19, done 2026-11-19)
-      'docs/readme/'
-- [x] #10 Rewrite the README of this repository with the skill of #9: icons before the headings, text for every skill instead of adx-cli alone, and in each skill's README its install line, such as 'npx skills add https://github.com/honeyglass/skills --skill adx-cli' (added 2026-11-19, done 2026-11-19)
-      after:#9
-      'README.md', 'adx/cli/README.md'
