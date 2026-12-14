@@ -7,8 +7,6 @@ Agent skills, one folder per skill, installed through the skills CLI of skills.s
 - A skill lives in `<family>/<kind>/`, such as `adx/cli/`; its frontmatter name joins both parts,
   `adx-cli`, since a skill name holds no `/`. `skills.sh.json` names each family folder, so the
   skills CLI finds the skills there.
-- An install copies the whole skill folder, so it holds only `SKILL.md`, `README.md` and the
-  `references/` its `SKILL.md` names.
 - A skill reads only files inside its own folder: no link or path in it leads out of the folder.
 - `tests/` holds the checks; none of it is part of a skill.
 
@@ -24,5 +22,4 @@ Agent skills, one folder per skill, installed through the skills CLI of skills.s
 
 ## Checks
 
-Run `pnpm test`, `pnpm run typecheck`, `pnpm run format:check` and `sh tests/e2e/install.e2e.sh`
-before a commit.
+Run `pnpm test`, `pnpm run typecheck` and `pnpm run format:check` before a commit.

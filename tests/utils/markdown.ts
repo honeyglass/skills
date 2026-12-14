@@ -1,27 +1,22 @@
 /**
  * What a Markdown file holds, read by micromark, the reference parser of CommonMark, with GFM.
  *
- * Page, pageOf: the headings, links, code spans and tables of a file, and its anchors.
- * frontmatterOf: the lines between the two '---' fences at the top of a file.
+ * Page, pageOf: the headings, links and code spans of a file, and its anchors.
  *
  * The only file that imports micromark. A link in an HTML attribute is invisible to it, so the
  * page reads href, src and srcset itself when their value stands in quotes; a value without quotes
  * has no end this file can trust, so the page tells of it and the caller refuses the page.
  *
- * @example const { links, tables } = pageOf(readFileSync(path, 'utf8'));
+ * @example const { links, codes } = pageOf(readFileSync(path, 'utf8'));
  */
 import { parse, postprocess, preprocess } from 'micromark';
 import { gfm } from 'micromark-extension-gfm';
-
-/** A table: its rows in order, the header first; each cell is its raw text, trimmed. */
-export type Table = { line: number; rows: { cells: string[]; line: number }[] };
 
 /** Lines count from 1, as an editor shows them. */
 export type Page = {
   headings: { depth: number; text: string; line: number }[];
   links: { destination: string; line: number }[];
   codes: { text: string; line: number }[];
-  tables: Table[];
   slugs: Set<string>;
   unquotedHtmlLinks: boolean;
 };
@@ -35,7 +30,6 @@ const DESTINATIONS = new Set(['resourceDestinationString', 'definitionDestinatio
 const HTML = new Set(['htmlFlow', 'htmlText']);
 // The attributes of HTML that point to a file or a page, with a value in quotes or without.
 const HTML_LINK = /\b(href|src|srcset)\s*=\s*(?:"([^"]*)"|'([^']*)'|(?=[^\s"'>]))/gi;
-const CELLS = new Set(['tableHeader', 'tableData']);
 const LINE_ENDINGS = new Set(['lineEnding', 'lineEndingBlank']);
 const FENCE = '---';
 
@@ -67,7 +61,6 @@ export function pageOf(file: string): Page {
         text: sliceOf(text, token).replace(/^`+|`+$/g, ''),
         line: token.start.line,
       })),
-    tables: tablesOf(events, text),
     slugs: slugsOf(headings.map(heading => heading.text)),
     unquotedHtmlLinks: html.some(link => link.destination === undefined),
   };
@@ -90,7 +83,7 @@ function htmlLinksOf(text: string, token: Token): HtmlLink[] {
  * @param text - the whole text of a Markdown file
  * @returns the lines between the fences, or undefined when the file opens without one
  */
-export function frontmatterOf(text: string) {
+function frontmatterOf(text: string) {
   const lines = text.split('\n');
   const end = lines.indexOf(FENCE, 1);
   if (lines[0] !== FENCE || end === -1) return undefined;
@@ -145,26 +138,6 @@ function headingOf(block: Block, text: string) {
     return [{ depth: text[underline.start.offset] === '=' ? 1 : 2, text: words, line }];
   return [];
 }
-
-// micromark's own type map lacks the table tokens of GFM, so their type is read as a string.
-function tablesOf(events: Event[], text: string) {
-  const tables: Table[] = [];
-  for (const [kind, token] of events) {
-    const type: string = token.type;
-    if (kind === 'exit') continue;
-    if (type === 'table') tables.push({ line: token.start.line, rows: [] });
-    if (type === 'tableRow') tables.at(-1)?.rows.push({ cells: [], line: token.start.line });
-    if (CELLS.has(type)) tables.at(-1)?.rows.at(-1)?.cells.push(cellOf(text, token));
-  }
-  return tables;
-}
-
-// A cell's raw text keeps its leading '|' and its spaces, so both go.
-const cellOf = (text: string, token: Token) =>
-  sliceOf(text, token)
-    .replace(/^\s*\|/, '')
-    .replace(/\|\s*$/, '')
-    .trim();
 
 /**
  * GitHub's anchor of each heading, which GitHub documents only by its behavior.

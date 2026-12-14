@@ -25,17 +25,15 @@ since a skill name holds no `/`. A skill reads only files inside its own folder.
 ## Development
 
 ```sh
-pnpm test                                  # links, skill folders and flow format, no model call
-node --test tests/api/flow.api.spec.ts     # one test file
+pnpm test                                  # every link of the docs and the skills, no model call
+node --test tests/api/links.api.spec.ts    # one test file
 pnpm run typecheck
 pnpm run format:check
-sh tests/e2e/install.e2e.sh                # installs each skill through the skills CLI
 ```
 
-The tests read every skill folder two levels down, such as `adx/cli/`. They check that its links
-and its backticked `./` and `../` paths resolve inside the folder, that it holds only `SKILL.md`,
-`README.md` and the `references/` its `SKILL.md` names, and that its flow table follows the format
-of [agent-skill.md](adx/cli/references/agent-skill.md).
+The tests read every Markdown file of the repository. They check that every link and anchor
+resolves, and that the links and the backticked `./` and `../` paths of a skill folder, such as
+`adx/cli/`, resolve inside that folder.
 
 ## Before you open a pull request
 

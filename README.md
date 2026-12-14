@@ -30,7 +30,7 @@ as `adx/cli`. An install copies only the folder of the skill you pick.
 - 🧭 **State machines**: each skill is a table of states and moves, so every step is visible.
 - 🔁 **Bounded loops**: after a refusal the agent tries again at most three times, then asks you.
 - 🙋 **Facts from you**: a skill asks for what no file says, and invents nothing.
-- ✅ **Checked in CI**: links, the skill folder, the flow table and a real install, without a model.
+- ✅ **Checked in CI**: the links of every skill and of the docs, without a model.
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="brand/icons/terminal-dark.svg"><img src="brand/icons/terminal.svg" width="24" height="24" alt=""></picture> Quickstart
 
