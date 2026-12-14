@@ -20,8 +20,8 @@ Open work on the skills of honeyglass and their package @honeyglass/skills.
       'package.json', 'adx/'
 - [ ] #12 Build the lock for parallel writes in the base CLI of #8, which the data folder's question 3 deferred: a short kernel lock per root around the check and the rename only, a SHA-256 check against the state that plan saw (CHANGED_SINCE_PLAN, kind retry), files.update(file, limit, old => next) computed again under the lock, and several files all or nothing with a journal; settle the 7 open questions of concurrency.md, and change design.md where a failed rename "names what is already written" into a rollback; then let a fresh Fable subagent (high) review the result, given concurrency.md and the prototype only, not our conclusions; measured so far on macOS: 20 processes at once lost 0 of 2,000 lines (1,702 without the guard); Windows, Linux and network drives are untested (added 2026-11-20)
       after:#8
-      Plan: 'https://github.com/honeyglass/adx/blob/main/design/concurrency.md'
-      'adx/cli/references/design.md', 'https://github.com/honeyglass/adx/tree/main/design/adx-write'
+      Plan: 'https://github.com/honeyglass/adx/blob/62c6d64/design/concurrency.md'
+      'adx/cli/references/design.md', 'https://github.com/honeyglass/adx/tree/62c6d64/design/adx-write'
 - [ ] #13 Bring `adx/cli/references/rules.md` onto the renamed adx, in its own pull request: rule 1 says `--input` for `--json`, rule 15 says the action of a refusal for its kind ("lists its actions", "names its action"), the hints follow adx's new hints, and the status `failed` follows; adx README.md :157, :159 and :161 follow this text (adx TODO #43) (theme 7.3 of the rename, 2026-12-07) (added 2026-12-08)
       'adx/cli/references/rules.md'
 

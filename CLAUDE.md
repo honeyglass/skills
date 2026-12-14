@@ -1,6 +1,7 @@
 # honeyglass skills
 
-Agent skills, one folder per skill, installed through the skills CLI of skills.sh.
+Agent skills, one folder per skill, installed with `npx skills add`, the CLI of the website
+https://skills.sh.
 
 ## Folders
 
