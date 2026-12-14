@@ -1,13 +1,13 @@
 /**
  * What a Markdown file holds, read by micromark, the reference parser of CommonMark, with GFM.
  *
- * Page, pageOf: the headings, links and code spans of a file, and its anchors.
+ * Page, pageOf: the headings and links of a file, and its anchors.
  *
  * The only file that imports micromark. A link in an HTML attribute is invisible to it, so the
  * page reads href, src and srcset itself when their value stands in quotes; a value without quotes
  * has no end this file can trust, so the page tells of it and the caller refuses the page.
  *
- * @example const { links, codes } = pageOf(readFileSync(path, 'utf8'));
+ * @example const { links, slugs } = pageOf(readFileSync(path, 'utf8'));
  */
 import { parse, postprocess, preprocess } from 'micromark';
 import { gfm } from 'micromark-extension-gfm';
@@ -16,7 +16,6 @@ import { gfm } from 'micromark-extension-gfm';
 export type Page = {
   headings: { depth: number; text: string; line: number }[];
   links: { destination: string; line: number }[];
-  codes: { text: string; line: number }[];
   slugs: Set<string>;
   unquotedHtmlLinks: boolean;
 };
@@ -55,12 +54,6 @@ export function pageOf(file: string): Page {
         destination === undefined ? [] : [{ destination, line }],
       ),
     ].sort((a, b) => a.line - b.line),
-    codes: tokens
-      .filter(token => token.type === 'codeText')
-      .map(token => ({
-        text: sliceOf(text, token).replace(/^`+|`+$/g, ''),
-        line: token.start.line,
-      })),
     slugs: slugsOf(headings.map(heading => heading.text)),
     unquotedHtmlLinks: html.some(link => link.destination === undefined),
   };

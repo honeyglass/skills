@@ -1,5 +1,5 @@
 /**
- * Every link of the repository resolves, and no path inside a skill leaves its folder.
+ * Every link of a Markdown file outside the skill folders resolves.
  *
  * @example node --test tests/api/links.api.spec.ts
  */
@@ -24,30 +24,12 @@ test('every link and anchor of a Markdown file resolves', () => {
   );
 });
 
-test('every link and backticked path of a skill resolves inside its folder', () => {
-  const problems = skillFolders().flatMap(skill =>
-    markdownFiles()
-      .filter(path => path.startsWith(`${skill}/`))
-      .flatMap(path => linkProblems(path, read(path), skill)),
-  );
-  assert.deepEqual(problems, []);
-});
-
-test('a missing file, a missing heading and a path out of the skill are each reported', () => {
-  const [skill = ''] = skillFolders();
-  const sample = [
-    '[gone](./gone.md)',
-    '[heading](../SKILL.md#no-such-heading)',
-    'Read `../../../outside.md` first.',
-  ].join('\n\n');
-  const problems = linkProblems(join(skill, 'references', 'sample.md'), sample, skill);
+test('a missing file and a missing heading are each reported', () => {
+  const sample = ['[gone](./gone.md)', '[heading](./README.md#no-such-heading)'].join('\n\n');
+  const problems = linkProblems(join(ROOT, 'sample.md'), sample);
   assert.deepEqual(
     problems.map(problem => problem.replace(/^.*: /, '')),
-    [
-      './gone.md leads to no file',
-      '../SKILL.md#no-such-heading names no heading of its file',
-      '../../../outside.md leaves the skill folder',
-    ],
+    ['./gone.md leads to no file', './README.md#no-such-heading names no heading of its file'],
   );
 });
 

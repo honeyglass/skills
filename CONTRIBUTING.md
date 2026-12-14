@@ -25,15 +25,14 @@ since a skill name holds no `/`. A skill reads only files inside its own folder.
 ## Development
 
 ```sh
-pnpm test                                  # every link of the docs and the skills, no model call
+pnpm test                                  # every link of the docs, no model call
 node --test tests/api/links.api.spec.ts    # one test file
 pnpm run typecheck
 pnpm run format:check
 ```
 
-The tests read every Markdown file of the repository. They check that every link and anchor
-resolves, and that the links and the backticked `./` and `../` paths of a skill folder, such as
-`adx/cli/`, resolve inside that folder.
+The tests read every Markdown file outside the skill folders. They check that every link and
+anchor resolves.
 
 ## Before you open a pull request
 

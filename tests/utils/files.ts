@@ -4,9 +4,8 @@
  * ROOT: the repository root.
  * markdownFiles: every '.md' file outside node_modules and .git, which CI fills.
  * skillFolders: every folder two levels down that holds a SKILL.md, such as 'adx/cli'.
- * filesIn: every file below a folder, as paths relative to it.
  *
- * @example for (const skill of skillFolders()) assert.deepEqual(filesIn(skill), […]);
+ * @example const docs = markdownFiles().filter(path => path.startsWith(`${ROOT}/docs/`));
  */
 import { existsSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -15,7 +14,7 @@ export const ROOT = join(import.meta.dirname, '..', '..');
 
 const SKIPPED = new Set(['node_modules', '.git']);
 
-export function filesIn(folder: string) {
+function filesIn(folder: string) {
   return readdirSync(folder, { recursive: true, withFileTypes: true })
     .filter(entry => entry.isFile())
     .map(entry => relative(folder, join(entry.parentPath, entry.name)))
