@@ -59,7 +59,7 @@ or for your user. To install by hand, copy the skill folder, such as [adx/cli/](
   judges, the tool checks every step, and the skill fixes the order.
 - **[State machines](adx/cli/references/agent-skill.md)**: numbered states, one table of moves,
   and a stop that asks the person.
-- **[Safe dependencies](SECURITY.md)**: everything pinned to a full commit id, and a supply
+- **[Safe dependencies](https://github.com/honeyglass/actions/blob/main/SECURITY.md#pins)**: everything pinned to a full commit id, and a supply
   check before every install in CI.
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="brand/icons/map-dark.svg"><img src="brand/icons/map.svg" width="24" height="24" alt=""></picture> Roadmap
@@ -75,7 +75,9 @@ or for your user. To install by hand, copy the skill folder, such as [adx/cli/](
 
 How to set up, test and propose a change: [CONTRIBUTING.md](CONTRIBUTING.md). Everyone here
 follows the [Code of Conduct](CODE_OF_CONDUCT.md). The rules CI follows against supply chain
-attacks: [SECURITY.md](SECURITY.md).
+attacks stand in [honeyglass/actions](https://github.com/honeyglass/actions/blob/main/SECURITY.md);
+how to report a vulnerability, and what to check before you install a skill:
+[SECURITY.md](SECURITY.md).
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="brand/icons/scale-dark.svg"><img src="brand/icons/scale.svg" width="24" height="24" alt=""></picture> License
 
