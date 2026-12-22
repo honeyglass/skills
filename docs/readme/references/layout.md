@@ -42,7 +42,6 @@ BADGES
 
 | Badge | Only when |
 | :--- | :--- |
-| skills.sh | the repository holds an agent skill |
 | Agent Driven | an agent skill or an agent drives the project |
 | Version | the package file names a version |
 | License | a LICENSE file exists |
@@ -102,7 +101,7 @@ A repository that holds several skills or packages gives each one line in the ro
 - The root README says nothing else about one part; its README holds the rest. A Principles line
   may still link to the file of a part that explains the principle.
 - When the run writes the README of a part, it holds its own install line, such as
-  'npx skills add https://github.com/OWNER/REPO --skill NAME' for a skill, its own sections, in
+  'cp -R REPO/FOLDER/. ~/.claude/skills/NAME/' after the clone for a skill, its own sections, in
   the order above where they share a name, and a last line that links back to the repository.
 - A run on the root README changes no part's README; a part's README without its install line or
   link back is named in 6 Hand over.

@@ -9,7 +9,6 @@
 
 [Quickstart](#-quickstart) · [Skills](#-skills) · [Development](#-development) · [Report an issue](https://github.com/honeyglass/skills/issues)
 
-[![skills.sh](https://skills.sh/b/honeyglass/skills?label=skills.sh)](https://skills.sh/honeyglass/skills)
 ![Agent Driven](https://img.shields.io/badge/Agent_Driven-adbac7.svg)
 ![License](https://img.shields.io/github/license/honeyglass/skills)
 ![Node](https://img.shields.io/badge/node-24+-adbac7.svg)
@@ -35,16 +34,14 @@ as `adx/cli`. An install copies only the folder of the skill you pick.
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="brand/icons/terminal-dark.svg"><img src="brand/icons/terminal.svg" width="24" height="24" alt=""></picture> Quickstart
 
 ```bash
-# One skill, for the agents the skills CLI finds on this machine
-npx skills add https://github.com/honeyglass/skills --skill adx-cli
-
-# Every skill of this repository listed, without installing
-npx skills add https://github.com/honeyglass/skills --list
+# One skill, for Claude Code in every project of your user
+git clone https://github.com/honeyglass/skills.git
+mkdir -p ~/.claude/skills/adx-cli
+cp -R skills/adx/cli/. ~/.claude/skills/adx-cli/
 ```
 
-The [skills CLI](https://skills.sh) asks for which agents to install, and whether for this project
-or for your user. To install by hand, copy the skill folder, such as [adx/cli/](adx/cli/), into
-`.claude/skills/adx-cli/` of a project or of your home folder.
+For one project only, copy the folder into `.claude/skills/adx-cli/` of that project instead. The
+folder of each skill stands under [Skills](#-skills).
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="brand/icons/package-dark.svg"><img src="brand/icons/package.svg" width="24" height="24" alt=""></picture> Skills
 

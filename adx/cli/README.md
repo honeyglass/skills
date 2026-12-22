@@ -10,7 +10,9 @@ This README is for people. Claude Code reads [SKILL.md](SKILL.md) and the files 
 ## Install
 
 ```bash
-npx skills add https://github.com/honeyglass/skills --skill adx-cli
+git clone https://github.com/honeyglass/skills.git
+mkdir -p ~/.claude/skills/adx-cli
+cp -R skills/adx/cli/. ~/.claude/skills/adx-cli/
 ```
 
 ## Agentic meets deterministic
@@ -74,8 +76,7 @@ Each rule, its probe and the lessons behind it stand in [references/rules.md](re
 
 ## How to use it
 
-Install it as [Install](#install) shows; the [skills CLI](https://skills.sh) also updates it on a
-later run. Or copy this folder into `.claude/skills/adx-cli/` of a project, or into `~/.claude/skills/`.
+Install it as [Install](#install) shows, or copy this folder into `.claude/skills/adx-cli/` of a project.
 Then type `/adx-cli` in Claude Code, or just ask; the skill also starts when you talk about a CLI
 for agents. It works in one of three modes, taken from your words:
 

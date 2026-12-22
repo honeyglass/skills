@@ -10,7 +10,9 @@ This README is for people. Claude Code reads [SKILL.md](SKILL.md) and the files 
 ## Install
 
 ```bash
-npx skills add https://github.com/honeyglass/skills --skill docs-readme
+git clone https://github.com/honeyglass/skills.git
+mkdir -p ~/.claude/skills/docs-readme
+cp -R skills/docs/readme/. ~/.claude/skills/docs-readme/
 ```
 
 ## What it does

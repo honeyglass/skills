@@ -17,8 +17,5 @@ Ein Skill ist ein Ordner mit Anweisungen, denen dein KI-Agent, etwa Claude Code,
 Prüfung in CI liest, was ein Skill deinem Agenten aufträgt, also lies jede Datei des Skill-Ordners,
 bevor du ihn oder eine neue Version davon installierst.
 
-Der Quickstart, `npx skills add`, nennt keine Version der skills-CLI und keinen Commit dieses
-Repositorys. Für eine feste Version der CLI nenne sie selbst: `npx skills@<version> add …`, mit
-einer Version, die mindestens drei Tage alt ist. Für einen festen Commit eines Skills check diesen
-Commit aus und kopiere den Skill-Ordner von Hand nach `.claude/skills/<skill-name>/`, etwa
-`.claude/skills/adx-cli/`, in einem Projekt oder in deinem Home-Ordner.
+Der Quickstart klont den neuesten Commit dieses Repositorys. Für einen festen Commit eines Skills
+check diesen Commit aus, bevor du den Skill-Ordner kopierst.

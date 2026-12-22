@@ -1,13 +1,11 @@
 # honeyglass skills
 
-Agent skills, one folder per skill, installed with `npx skills add`, the CLI of the website
-https://skills.sh.
+Agent skills, one folder per skill, installed by copying the folder into `.claude/skills/<name>/`.
 
 ## Folders
 
 - A skill lives in `<family>/<kind>/`, such as `adx/cli/`; its frontmatter name joins both parts,
-  `adx-cli`, since a skill name holds no `/`. `skills.sh.json` names each family folder, so the
-  skills CLI finds the skills there.
+  `adx-cli`, since a skill name holds no `/`.
 - A skill reads only files inside its own folder: no link or path in it leads out of the folder.
 - `tests/` holds the checks; none of it is part of a skill.
 
