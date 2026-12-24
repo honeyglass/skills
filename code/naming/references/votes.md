@@ -34,15 +34,16 @@ note, and into the additions to the naming rule in 7 Hand over.
 | Votes | Result |
 | :--- | :--- |
 | the name of today wins | 'confirmed' |
-| another word wins and is free in the project | 'rename' |
-| another word wins and the project uses it for another thing | 'conflict' |
+| another word wins and is free where the name stands | 'rename' |
+| another word wins, but it means another thing in the same object, answer or command line | 'conflict' |
 | another word wins, but it carries another unit or more meaning than the thing has | 'undecided', with the word as candidate |
 | projects have the thing, no word wins | 'undecided', with the strongest word as candidate |
 | no project has the thing | 'no comparison' |
 
 - A word the project already uses for the same thing is no conflict: taking it leaves one word less.
-- A word is taken when it means another thing on the same object, in the same package, among the
-  globals of the platform, or in a direct dependency.
+- A word that means another thing elsewhere in the package, among the globals of the platform or in
+  a dependency is no conflict: name the place in 'Meets'. `status` of an answer is fine, although
+  the browser has a global of that name.
 - The other way round counts too: when most projects use the name of today for another thing, say so
   in the note, even where no word wins.
 - The naming rule outranks the votes. Where both speak, its line decides and the votes go into the

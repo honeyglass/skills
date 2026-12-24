@@ -43,6 +43,8 @@ naming rule says otherwise.
 
 In 5 Decide the search runs on the names as they will be, with every accepted answer applied.
 Report only what an answer creates, and no row the person already answered.
+Where the list took the place of the inventory, search the project for the old and the new word of
+each row instead.
 
 ## The brief
 

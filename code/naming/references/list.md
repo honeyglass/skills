@@ -16,7 +16,8 @@ Part of states 4 List and 5 Decide in `../SKILL.md`.
 One Markdown file in the working folder, `names.md`. It opens with the number of rows per result,
 from a command. Then the rows, in this order, each part under its own heading:
 
-1. Groups: a decision that spans several rows, in one sentence, with what follows from a yes.
+1. Groups: a decision that spans several rows, in one sentence, with what follows from a yes. Its
+   rows stand here and in no other part.
 2. 'rename', then 'conflict', then the 'follows' rows of each.
 3. 'undecided' with a candidate.
 4. 'confirmed', 'undecided' without a candidate, 'no comparison' and 'fixed', without a proposal.
@@ -25,8 +26,9 @@ Parts 1 to 3 have these columns:
 
 `Name today | What it is | Result | Proposal | Why | Meets | Breaks | OK?`
 
-- 'Why' gives one reason in at most 20 words, then its source: the line of the naming rule, or the
-  votes as a count such as '4 of 6', with the projects. A second argument goes into the group.
+- 'Why' gives one reason in at most 20 words, then its source: the line of the naming rule, the
+  count in the project, the source of the runtime, the votes as a count such as '4 of 6' with the
+  projects, or the person's answer. A second argument goes into the group.
 - 'Meets' says where the project already has the proposed word or one close to it, or 'nothing'.
 - 'Breaks' says whom the rename reaches: 'nobody', 'callers', 'stored data', or 'the shape of the
   interface' for a group of options or a changed unit.
