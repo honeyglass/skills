@@ -216,4 +216,4 @@ Read `./references/rules.md` before the first probe, and `./references/agent-ski
 
 - Name the state and the row that led here, and what happened; a failure outside the rows comes here too.
 - Ask one question; give the choices, the recommended one first, each with its trade-off.
-- A choice no row covers ends the run, and so does a fourth return.
+- A choice no row covers ends the run, and so does a fourth return to the same state.
