@@ -26,8 +26,3 @@ Open work on the skills of honeyglass and their package @honeyglass/skills.
       'adx/cli/references/rules.md'
 
 ## Docs
-
-## Naming
-
-- [ ] #14 Decide what becomes of the method adx recorded when its names were renamed (2026-12-07), a naming skill or a rule, which is not settled yet, and write it: for every name of a project, what it means and whether it is the word developers commonly use, as one list the person decides row by row; the file left adx on 2026-12-14 and is pinned below, with the steps, the decision rule, the comparison lists and the briefs; check the result against its sections "What the decision round showed" and "What went wrong, and what a skill should do about it"; its section "Candidates for the naming rule" is settled and feeds nothing more (from adx #36 and #44) (added 2026-12-14)
-      Plan: 'https://github.com/honeyglass/adx/blob/68881c8/design/naming-method.md'
