@@ -153,3 +153,4 @@ The icons, the header and the license text of the icons stand in `./references/i
 - Halt and report what happened: the state, what is open, and what is written so far.
 - Ask one question, the decision alone.
 - Continue only along a row of the table that fits the answer.
+- The bound of STOP counts for each state it was reached from, not for the whole run.

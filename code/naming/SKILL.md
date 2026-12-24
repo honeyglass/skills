@@ -232,3 +232,4 @@ Read `./references/list.md` for the columns and the order of the list.
   one question.
 - Continue only along a row of the table that fits the answer. When the person accepts what
   failed, the condition of that row counts as met: go on, and name it in 7 Hand over.
+- The bound of STOP counts for each state it was reached from, not for the whole run.

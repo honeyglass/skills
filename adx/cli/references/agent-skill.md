@@ -74,6 +74,7 @@ Typical STOP rows:
 
 The STOP section says: halt, report what happened, ask one question, and continue only along the answer.
 STOP has rows out of it: one back to the state it left (marked and bounded), and one to done.
+The bound of STOP counts for each state it was reached from, not for the whole run.
 
 ## Inside a state
 
