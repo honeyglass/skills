@@ -65,6 +65,8 @@ later review. Do not judge a name and propose none.
 List these kinds, each as its own table with the columns
 Name | Kind | Defined at (file:line) | What it is | Fixed by, one name per row:
 {one line per kind in scope, with the base that lists it}
+A name that means two things gets two rows. Write "public" into Kind for a name the users of the
+project can reach.
 
 "What it is" is one sentence, checked against the code, that does not use the name itself.
 "Fixed by" names what holds the name in place (a standard, a wire format, stored data, a
