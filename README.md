@@ -48,6 +48,7 @@ folder of each skill stands under [Skills](#-skills).
 | Skill | Folder | What it does |
 | :--- | :--- | :--- |
 | adx-cli | [adx/cli/](adx/cli/README.md) | builds, reviews and fixes a command-line tool that an AI agent drives, against 16 Agent DX rules |
+| code-naming | [code/naming/](code/naming/README.md) | reviews the names a project already has against your naming rule and gives one list you answer row by row |
 | docs-readme | [docs/readme/](docs/readme/README.md) | writes the README of a repository in one fixed look, with icons in the project's colours |
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="brand/icons/puzzle-dark.svg"><img src="brand/icons/puzzle.svg" width="24" height="24" alt=""></picture> Principles
