@@ -61,7 +61,8 @@ The projects: {name, version, the group it votes with}. Do not add one; ask for 
 4. Search in general words. Never send a name marked internal to a search.
 
 Return one table: number | how the projects name it (project: name [source]) | votes (word: count) |
-note. Then the numbered sources, then at most eight lines on patterns, then what you could not check.
+note. Then the numbered sources, then the patterns that hold for several things, then what you could
+not check.
 ```
 
 The name of today is missing from the brief on purpose: an agent that sees it tends to confirm it.

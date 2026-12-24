@@ -97,9 +97,9 @@ Most names stay. A run that confirms them and finds the few that mislead is a go
 | 5 Decide | STOP | the answers create an uneven place a fourth time |
 | 5 Decide | 6 Rename | every group is answered and the person wants the renames |
 | 5 Decide | 7 Hand over | every group is answered, and nothing is to be renamed now |
-| 6 Rename | 6 Rename | a check of the project fails (**back edge**, bound 3) |
+| 6 Rename | 6 Rename | a rename makes a check fail (**back edge**, bound 3) |
 | 6 Rename | STOP | a check still fails, or a rename breaks more than expected |
-| 6 Rename | 7 Hand over | each accepted group is renamed or waits, and checks pass |
+| 6 Rename | 7 Hand over | each accepted group is renamed or waits, and breaks no check |
 | 7 Hand over | 5 Decide | an answer comes in or changes (**back edge**, bound 3) |
 | 7 Hand over | STOP | the person changes an answer a fourth time |
 | 7 Hand over | done | the person accepts the result |
@@ -108,7 +108,7 @@ Most names stay. A run that confirms them and finds the few that mislead is a go
 
 ### 0 Scope
 
-**Outcome: the project, the kinds of names, the naming rule and the working folder have the person's word.**
+**Outcome: the project, the kinds of names and the naming rule have the person's word.**
 
 - Look before you ask: what the project is, who uses it, where its surface is defined, and which
   checks it has. Then ask once, in one message, with a proposal for every point that is open.
@@ -120,9 +120,10 @@ Most names stay. A run that confirms them and finds the few that mislead is a go
   since they multiply the rows and reach no user of the project.
 - The naming rule is a file the person or the project's notes for agents name. Read it, and every
   file it points to. Without one, propose a review by the uneven places and the research alone.
-- The working folder is a new folder outside the project, unless the person names another.
-- A request that only brings renames needs no inventory, and only the project and the working
-  folder need the person's word. At the start of 5 Decide write its list by `./references/list.md`:
+- The working folder is a new folder outside the project, unless the person names another. Say its
+  path in your first message; it needs no answer.
+- A request that only brings renames needs no inventory, and only the project needs the person's
+  word. At the start of 5 Decide write its list by `./references/list.md`:
   one row per name the request brings, with the renames as the answers. This list takes the place
   of the inventory. Hold each row against the project: what is fixed, and what the new word meets.
   When the request asks for a review too, start at 1 Inventory and record its renames as answers
@@ -134,8 +135,10 @@ Most names stay. A run that confirms them and finds the few that mislead is a go
 
 - Read `./references/inventory.md`: the base a command gives, the columns, the brief and the match
   of two inventories.
-- The size decides who writes it: up to about 50 names you alone; some hundred names two agents
-  with the same brief; thousands of names one package after the other, public names first.
+- The size decides who writes it: up to about 50 names you alone; more names one agent per package
+  or kind, each with its own part; thousands of names one package after the other, public names first.
+- A kind that no command lists gets two readings by separate agents with the same brief, since
+  nothing else shows a missed name. Where a command lists the names, one reading is enough.
 - Judge nothing yet. A judgement in the inventory steers every later state.
 
 ### 2 Rule
@@ -194,13 +197,14 @@ Read `./references/list.md` for the columns and the order of the list.
 
 ### 6 Rename
 
-**Outcome: every accepted name that does not wait stands everywhere the old one stood, and the checks of the project pass.**
+**Outcome: every accepted name that does not wait stands everywhere the old one stood, and no rename broke a check of the project.**
 
 - One group per change, in the order of the answers, under the project's own rules for a change.
 - Search the old word in every file: code, tests, docs, examples, messages, translations and file
   names. A hit that means another thing stays; read each one.
 - Where the project has users, keep the old name working for a stated time, or say in 7 Hand over
-  that it breaks. A name that turns out to be fixed, such as by stored data, goes to STOP.
+  that it breaks. A name that turns out to be fixed, such as by stored data, waits as in 5 Decide:
+  take its change back and go on with the next group.
 - Run the checks of the project before the first group and after each one, so a failure names its
   group. A check that failed or could not run before the first group is no failure of a rename:
   name it in 7 Hand over.

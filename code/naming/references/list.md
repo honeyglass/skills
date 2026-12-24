@@ -26,9 +26,9 @@ Parts 1 to 3 have these columns:
 
 `Name today | What it is | Result | Proposal | Why | Meets | Breaks | OK?`
 
-- 'Why' gives one reason in at most 20 words, then its source: the line of the naming rule, the
-  count in the project, the source of the runtime, the votes as a count such as '4 of 6' with the
-  projects, or the person's answer. A second argument goes into the group.
+- 'Why' gives the one reason that decides, short enough for a table cell, then its source: the line
+  of the naming rule, the count in the project, the source of the runtime, the votes as a count such
+  as '4 of 6' with the projects, or the person's answer. A second argument goes into the group.
 - 'Meets' says where the project already has the proposed word or one close to it, or 'nothing'.
 - 'Breaks' says whom the rename reaches: 'nobody', 'callers', 'stored data', or 'the shape of the
   interface' for a group of options or a changed unit.
