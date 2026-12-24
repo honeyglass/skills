@@ -13,8 +13,8 @@ Part of states 4 List and 5 Decide in `../SKILL.md`.
 
 ## The list
 
-One Markdown file in the working folder, `names.md`. It opens with the number of rows per result,
-from a command. Then the rows, in this order, each part under its own heading:
+One Markdown file in the working folder, `names.md`. The file opens with the number of rows per
+result, from a command. Then the rows, in this order, each part under its own heading:
 
 1. Groups: a decision that spans several rows, in one sentence, with what follows from a yes. Its
    rows stand here and in no other part.
