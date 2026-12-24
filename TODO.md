@@ -1,7 +1,7 @@
 # TODO
 
 Open work on the skills of honeyglass and their package @honeyglass/skills.
-<!-- last item number: 14 -->
+<!-- last item number: 15 -->
 
 ## Next
 
@@ -23,6 +23,9 @@ Open work on the skills of honeyglass and their package @honeyglass/skills.
       Plan: 'https://github.com/honeyglass/adx/blob/62c6d64/design/concurrency.md'
       'adx/cli/references/design.md', 'https://github.com/honeyglass/adx/tree/62c6d64/design/adx-write'
 - [ ] #13 Bring `adx/cli/references/rules.md` onto the renamed adx, in its own pull request: rule 1 says `--input` for `--json`, rule 15 says the action of a refusal for its kind ("lists its actions", "names its action"), the hints follow adx's new hints, and the status `failed` follows; adx README.md :157, :159 and :161 follow this text (adx TODO #43) (theme 7.3 of the rename, 2026-12-07) (added 2026-12-08)
+      'adx/cli/references/rules.md'
+- [ ] #15 Let rule 2, Schema at runtime, cover the answer too, once adx TODO #60 gives every answer a schema: the line of the table reads "prints every command, the exact input each one accepts and the form of the answer each one gives" (the person, 2026-12-15), its probe also reads one field of an answer from the schema, calls the command and compares, it is met when every answer fits the schema the tool prints for it, and its strong form holds for both: the printed schema is the object the tool checks its input and its answer against; no 17th rule, since the schema at runtime stays one rule; the line of rule 2 in the README of adx follows in adx #60 (added 2026-12-15)
+      after:adx#60
       'adx/cli/references/rules.md'
 
 ## Docs
