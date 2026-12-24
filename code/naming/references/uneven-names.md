@@ -48,8 +48,8 @@ each row instead.
 
 ## The brief
 
-For some hundred names or more, one agent makes the search. It proposes no name, since a wanted
-word steers what it finds.
+For some hundred names or more, one agent makes the search. The agent proposes no name, since a
+wanted word steers what it finds.
 
 ```text
 You analyse the names of {project}, {one line on what it is}. Change no file; return your report as

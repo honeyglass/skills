@@ -38,8 +38,8 @@ The question is always "how do they name this thing", never "what would be a nic
 
 ## The brief
 
-One agent per area. It gets the rows and no access to the code of the project, so no private code
-meets the web. Give it web tools only, where its tools can be limited.
+One agent per area. The agent gets the rows and no access to the code of the project, so no private
+code meets the web. Give it web tools only, where its tools can be limited.
 
 ```text
 Task: find out how a FIXED list of well-known projects names the same THING. You invent no name and
