@@ -15,7 +15,7 @@
   },
   "devDependencies": {
     "@types/node": "24.19.5",
-    "lint-staged": "17.7.0",
+    "lint-staged": "17.7.1",
     "micromark": "4.0.3",
     "micromark-extension-gfm": "3.0.0",
     "prettier": "3.10.3",
